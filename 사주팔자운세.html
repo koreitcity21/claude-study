@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 사주팔자 신년운세</title>
+<style>
+  :root{
+    --purple:#6c4cd6;
+    --pink:#ff6bb3;
+    --gold:#ffb648;
+    --ink:#2b2340;
+    --sub:#6e6483;
+    --card:#fffdf8;
+    --shadow: 0 20px 50px rgba(90, 60, 160, 0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+    font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic",sans-serif;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background: linear-gradient(120deg, var(--purple), var(--pink) 55%, var(--gold));
+    background-size:200% 200%;
+    animation: gradientMove 12s ease infinite;
+    color:var(--ink);
+  }
+  @keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .card{
+    width:100%;
+    max-width:460px;
+    background:var(--card);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:36px 30px;
+    position:relative;
+    overflow:hidden;
+    animation: popIn .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn{
+    from{opacity:0; transform:translateY(18px) scale(.97);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+  /* ---- Start Screen ---- */
+  .start-emoji{
+    font-size:64px;
+    text-align:center;
+    margin-bottom:10px;
+    animation: floaty 3s ease-in-out infinite;
+  }
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  h1.title{
+    font-size:26px;
+    text-align:center;
+    margin:0 0 12px;
+    line-height:1.35;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    font-weight:800;
+  }
+  p.desc{
+    text-align:center;
+    color:var(--sub);
+    font-size:15px;
+    line-height:1.6;
+    margin:0 0 20px;
+  }
+  .meta-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    background:#f4f1ff;
+    color:var(--purple);
+    font-size:12px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:999px;
+  }
+
+  /* ---- Example preview card (start screen) ---- */
+  .example-preview{
+    background:linear-gradient(135deg,#faf6ff,#fff6ec);
+    border:1.5px dashed #e3d8ff;
+    border-radius:18px;
+    padding:16px 16px 14px;
+    margin-bottom:24px;
+  }
+  .example-label{
+    font-size:11.5px;
+    font-weight:800;
+    color:var(--pink);
+    letter-spacing:.4px;
+    margin-bottom:8px;
+  }
+  .example-body{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .example-emoji{ font-size:34px; }
+  .example-name{ font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:2px;}
+  .example-desc{ font-size:12.5px; color:var(--sub); line-height:1.5; }
+
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+  }
+  .btn-primary{
+    width:100%;
+    padding:16px;
+    border-radius:16px;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.3px;
+    box-shadow:0 10px 24px rgba(124,92,255,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:active{ transform:scale(.97); }
+  .btn-primary:hover{ box-shadow:0 14px 30px rgba(124,92,255,.45); }
+
+  .btn-secondary{
+    width:100%;
+    padding:14px;
+    border-radius:16px;
+    background:#f4f1ff;
+    color:var(--purple);
+    font-size:14.5px;
+    font-weight:700;
+    margin-top:10px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-secondary:active{ transform:scale(.97); }
+  .btn-secondary:hover{ background:#ece5ff; }
+
+  /* ---- Input Screen ---- */
+  .back-btn{
+    background:none;
+    color:var(--sub);
+    font-size:13px;
+    font-weight:600;
+    padding:4px 0 18px;
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .back-btn:hover{ color:var(--purple); }
+  h2.form-title{
+    font-size:21px;
+    font-weight:800;
+    margin:0 0 6px;
+  }
+  p.form-sub{
+    font-size:13.5px;
+    color:var(--sub);
+    margin:0 0 22px;
+    line-height:1.5;
+  }
+  .field{
+    margin-bottom:18px;
+  }
+  .field-label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .field-label .opt{
+    font-weight:500;
+    color:var(--sub);
+    font-size:11.5px;
+  }
+  input[type="date"], select{
+    width:100%;
+    padding:13px 14px;
+    border-radius:14px;
+    border:2px solid #ece6ff;
+    background:#faf9ff;
+    font-family:inherit;
+    font-size:14.5px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  input[type="date"]:focus, select:focus{
+    border-color:var(--purple);
+  }
+  .time-row{
+    display:flex;
+    gap:10px;
+  }
+  .time-row select{ flex:1; }
+  .unknown-toggle{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--sub);
+    user-select:none;
+  }
+  .unknown-toggle input{
+    width:17px;
+    height:17px;
+    accent-color:var(--purple);
+  }
+  .example-fill-btn{
+    width:100%;
+    padding:10px;
+    border-radius:12px;
+    background:#fff6ec;
+    color:#b9791f;
+    font-size:12.5px;
+    font-weight:700;
+    margin-bottom:20px;
+    border:1.5px dashed #ffd9a0;
+  }
+  .example-fill-btn:hover{ background:#fff0dc; }
+  .error-msg{
+    display:none;
+    background:#fff0f0;
+    color:#d8455f;
+    font-size:12.5px;
+    font-weight:600;
+    padding:10px 12px;
+    border-radius:12px;
+    margin-bottom:14px;
+  }
+
+  /* ---- Result Screen ---- */
+  .result-tag{
+    text-align:center;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--pink);
+    letter-spacing:.5px;
+    margin-bottom:6px;
+  }
+  .result-emoji{
+    font-size:76px;
+    text-align:center;
+    margin-bottom:6px;
+    animation: popIn .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  h2.result-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:800;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  p.result-sub{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--sub);
+    margin:0 0 18px;
+  }
+  .pillars-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  .pillar-chip{
+    background:linear-gradient(90deg,rgba(124,92,255,.1),rgba(255,107,179,.1));
+    color:var(--purple);
+    font-size:11.5px;
+    font-weight:700;
+    padding:6px 11px;
+    border-radius:999px;
+    animation: chipIn .4s ease backwards;
+  }
+  .pillar-chip:nth-child(1){animation-delay:.05s;}
+  .pillar-chip:nth-child(2){animation-delay:.12s;}
+  .pillar-chip:nth-child(3){animation-delay:.19s;}
+  .pillar-chip:nth-child(4){animation-delay:.26s;}
+  @keyframes chipIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  p.result-desc{
+    font-size:14.5px;
+    line-height:1.75;
+    color:var(--ink);
+    background:#faf9ff;
+    padding:16px 16px;
+    border-radius:16px;
+    margin:0 0 14px;
+  }
+  .fortune-box{
+    background:linear-gradient(135deg,#fff6ec,#fff0f5);
+    border-radius:16px;
+    padding:16px 16px;
+    margin:0 0 22px;
+  }
+  .fortune-label{
+    font-size:11.5px;
+    font-weight:800;
+    color:#c9781e;
+    letter-spacing:.4px;
+    margin-bottom:6px;
+  }
+  .fortune-text{
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink);
+  }
+  .btn-row{
+    display:flex;
+    gap:10px;
+  }
+  .btn-row .btn-primary, .btn-row .btn-secondary{ margin-top:0; }
+  .disclaimer{
+    text-align:center;
+    font-size:10.5px;
+    color:#b3aac2;
+    margin-top:18px;
+    line-height:1.5;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ============ 시작 화면 ============ -->
+  <section id="screen-start" class="screen active">
+    <div class="start-emoji">🔮</div>
+    <h1 class="title">2026 병오년<br>사주팔자 신년운세</h1>
+    <p class="desc">태어난 년·월·일·시를 입력하면<br>12지지(띠) 기반으로 나의 기운 유형과<br>올해 운세를 재미로 알려드려요.</p>
+    <div class="meta-row">
+      <span class="chip">🎯 12가지 유형</span>
+      <span class="chip">⏱️ 30초 소요</span>
+      <span class="chip">🎉 재미로 보기</span>
+    </div>
+
+    <div class="example-preview">
+      <div class="example-label">✨ 결과 예시 미리보기</div>
+      <div class="example-body">
+        <div class="example-emoji">🐯</div>
+        <div>
+          <div class="example-name">저돌적 추진왕</div>
+          <div class="example-desc">일단 시작하고 보는 행동파! 2026년엔 인오술 삼합 기운으로 추진력이 폭발해요.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToInput()">사주풀이 시작하기 →</button>
+  </section>
+
+  <!-- ============ 입력 화면 ============ -->
+  <section id="screen-input" class="screen">
+    <button class="back-btn" onclick="goToStart()">← 처음으로</button>
+    <h2 class="form-title">생년월일시를 입력해주세요</h2>
+    <p class="form-sub">양력 기준으로 입력해주세요. 태어난 시간을 모르면 아래 체크박스를 선택하면 돼요.</p>
+
+    <button class="example-fill-btn" onclick="fillExample()">📝 예시 정보로 채워보기 (1995.08.15 오후 2:30)</button>
+
+    <div class="error-msg" id="errorMsg">생년월일을 정확히 입력해주세요!</div>
+
+    <div class="field">
+      <label class="field-label">생년월일</label>
+      <input type="date" id="birthDate" min="1920-01-01" max="2026-12-31" value="1995-08-15">
+    </div>
+
+    <div class="field">
+      <label class="field-label">태어난 시간 <span class="opt">(모르면 체크박스 선택)</span></label>
+      <div class="time-row">
+        <select id="birthHour">
+          <!-- filled by JS -->
+        </select>
+        <select id="birthMinuteHalf">
+          <option value="0">정각대</option>
+          <option value="30">30분대</option>
+        </select>
+      </div>
+      <label class="unknown-toggle">
+        <input type="checkbox" id="timeUnknown" onchange="toggleTimeUnknown()">
+        태어난 시간을 몰라요
+      </label>
+    </div>
+
+    <button class="btn-primary" onclick="calculateFortune()">✨ 올해 운세 확인하기</button>
+  </section>
+
+  <!-- ============ 결과 화면 ============ -->
+  <section id="screen-result" class="screen">
+    <div class="result-tag" id="resultDate"></div>
+    <div class="result-emoji" id="resultEmoji">🐯</div>
+    <h2 class="result-title" id="resultName">저돌적 추진왕</h2>
+    <p class="result-sub" id="resultSub">나의 대표 기운</p>
+
+    <div class="pillars-row" id="pillarsRow"></div>
+
+    <p class="result-desc" id="resultDesc"></p>
+
+    <div class="fortune-box">
+      <div class="fortune-label">🐴 2026 병오년(丙午年) 올해의 운세</div>
+      <div class="fortune-text" id="resultFortune"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goToInput()">↺ 다시 입력</button>
+      <button class="btn-primary" onclick="goToStart()">처음으로</button>
+    </div>
+
+    <div class="disclaimer">* 본 콘텐츠는 전통 명리학을 간소화한 재미용 콘텐츠이며,<br>실제 전문 사주 상담을 대체하지 않습니다.</div>
+  </section>
+
+</div>
+
+<script>
+  // ---------- 12지지 데이터 ----------
+  const JI_NAMES = ["자(쥐)","축(소)","인(호랑이)","묘(토끼)","진(용)","사(뱀)","오(말)","미(양)","신(원숭이)","유(닭)","술(개)","해(돼지)"];
+
+  const TYPES = [
+    { emoji:"🐭", name:"발 빠른 기회포착러", desc:"눈치가 빠르고 계산이 빨라서 기회가 오면 절대 놓치지 않아요. 작은 신호에도 먼저 움직이는 센스쟁이 타입입니다." },
+    { emoji:"🐮", name:"우직한 갓생러", desc:"묵묵히 할 일을 해내는 성실함이 최대 무기예요. 화려하진 않아도 결국 원하는 걸 이뤄내는 뚝심의 소유자입니다." },
+    { emoji:"🐯", name:"저돌적 추진왕", desc:"일단 시작하고 보는 행동파! 망설임보다 실행이 앞서는 타입이라 주변 사람들이 든든해하는 리더십을 가졌어요." },
+    { emoji:"🐰", name:"눈치백단 밸런서", desc:"분위기를 빠르게 읽고 사람 사이 균형을 잡는 데 탁월해요. 갈등을 부드럽게 풀어내는 평화 메이커입니다." },
+    { emoji:"🐲", name:"스케일 큰 드리머", desc:"작은 목표보다 큰 그림을 그리는 걸 좋아해요. 남들이 못 보는 가능성을 먼저 보는 큰 그릇의 소유자입니다." },
+    { emoji:"🐍", name:"침착한 전략가", desc:"감정에 휘둘리지 않고 냉정하게 판단하는 힘이 있어요. 한 수 앞을 내다보는 치밀한 전략가 타입입니다." },
+    { emoji:"🐴", name:"텐션 만렙 인싸", desc:"에너지 넘치고 어디서든 분위기 메이커가 돼요. 새로운 걸 향해 거침없이 달려가는 자유로운 영혼입니다." },
+    { emoji:"🐑", name:"다정한 평화주의자", desc:"따뜻하고 배려심이 깊어서 주변 사람들의 마음을 편안하게 해줘요. 조화를 중요하게 여기는 힐러 타입입니다." },
+    { emoji:"🐵", name:"재기발랄 아이디어뱅크", desc:"머리 회전이 빠르고 창의적인 아이디어가 샘솟아요. 재치있는 임기응변으로 위기도 유쾌하게 넘기는 타입입니다." },
+    { emoji:"🐔", name:"완벽주의 디테일요정", desc:"작은 디테일까지 놓치지 않는 꼼꼼함이 강점이에요. 계획적이고 정리정돈을 잘해서 일 처리가 확실합니다." },
+    { emoji:"🐶", name:"의리파 츤데레", desc:"겉으론 무심해 보여도 속으론 누구보다 의리 있고 진심이에요. 한번 믿은 사람은 끝까지 지키는 타입입니다." },
+    { emoji:"🐷", name:"낙천적 행복부자", desc:"긍정 에너지가 넘치고 작은 것에도 행복을 잘 느껴요. 여유로운 마음으로 사람과 재물운을 함께 끌어당기는 타입입니다." }
+  ];
+
+  // 2026년(병오년, 오=index6)과의 관계로 3가지 톤의 운세 문구 그룹
+  // 대길: 인오술 삼합(2,6,10) + 오미 육합(7)
+  // 주의/변화: 자오충(0), 묘유충(3,9)
+  // 나머지: 평온 실속
+  const FORTUNE_LUCKY = [
+    "삼합의 기운이 크게 들어오는 해예요! 시작한 일이 술술 풀리고, 그동안 노력한 게 눈에 보이는 성과로 돌아올 확률이 높아요. 특히 새로운 도전이나 협업 운이 좋으니 망설이지 말고 움직여보세요.",
+    "말띠 해와 찰떡궁합인 시기예요. 대인관계에서 귀인을 만나기 쉽고, 하고 싶던 일에 자신감이 붙는 흐름이에요. 다만 텐션이 좋을 때 과소비만 조심하면 완벽한 한 해가 될 거예요."
+  ];
+  const FORTUNE_CAUTION = [
+    "변화와 도전이 많은 해예요. 익숙한 것과 부딪히는 순간들이 있겠지만, 그만큼 묵은 걸 정리하고 새 흐름으로 갈아탈 절호의 기회이기도 해요. 급한 결정보다 한 박자 쉬고 움직이는 게 포인트예요.",
+    "긴장감이 도는 시기지만 위기가 곧 기회인 해예요. 감정적인 충돌은 피하고, 대신 그 에너지를 새로운 시작에 쏟아보세요. 하반기로 갈수록 안정을 찾아가는 흐름이에요."
+  ];
+  const FORTUNE_NORMAL = [
+    "큰 굴곡 없이 무난하게 흘러가는 해예요. 화려한 이벤트보다 꾸준함이 빛을 발하는 시기라, 미뤄뒀던 일을 차근차근 해내기 좋아요. 실속을 챙기기엔 딱 좋은 타이밍입니다.",
+    "안정적인 기운이 감도는 해예요. 무리한 확장보다는 내실을 다지는 데 집중하면 연말에 만족스러운 결과를 손에 쥘 수 있어요. 건강 관리만 틈틈이 챙겨주세요."
+  ];
+
+  function getFortuneText(jiIndex){
+    const luckySet = [2,6,10,7];   // 인, 오, 술, 미
+    const cautionSet = [0,3,9];    // 자, 묘, 유
+    let pool;
+    if(luckySet.includes(jiIndex)) pool = FORTUNE_LUCKY;
+    else if(cautionSet.includes(jiIndex)) pool = FORTUNE_CAUTION;
+    else pool = FORTUNE_NORMAL;
+    return pool[jiIndex % pool.length];
+  }
+
+  // ---------- 시간 select 채우기 ----------
+  const hourLabels = ["자시(23~01)","축시(01~03)","인시(03~05)","묘시(05~07)","진시(07~09)","사시(09~11)","오시(11~13)","미시(13~15)","신시(15~17)","유시(17~19)","술시(19~21)","해시(21~23)"];
+  function initHourSelect(){
+    const sel = document.getElementById('birthHour');
+    sel.innerHTML = "";
+    // 24시간 옵션 (실제 입력은 시각 단위, 표시는 시주 이름도 함께)
+    for(let h=0; h<24; h++){
+      const opt = document.createElement('option');
+      opt.value = h;
+      const hh = String(h).padStart(2,'0');
+      opt.textContent = `${hh}시 (${hourLabels[hourToJiIndex(h)]})`;
+      sel.appendChild(opt);
+    }
+    sel.value = 14; // 기본 예시: 14시
+  }
+
+  function hourToJiIndex(h){
+    return Math.floor(((h+1)%24)/2);
+  }
+
+  // ---------- 화면 전환 ----------
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+  function goToStart(){ showScreen('screen-start'); }
+  function goToInput(){ showScreen('screen-input'); }
+
+  function toggleTimeUnknown(){
+    const unknown = document.getElementById('timeUnknown').checked;
+    document.getElementById('birthHour').disabled = unknown;
+    document.getElementById('birthMinuteHalf').disabled = unknown;
+  }
+
+  function fillExample(){
+    document.getElementById('birthDate').value = '1995-08-15';
+    document.getElementById('timeUnknown').checked = false;
+    toggleTimeUnknown();
+    document.getElementById('birthHour').value = 14;
+    document.getElementById('birthMinuteHalf').value = 30;
+  }
+
+  // ---------- 사주 계산 (재미용 간소화 로직) ----------
+  function calcYearJi(year){
+    return ((year - 4) % 12 + 12) % 12;
+  }
+  function calcMonthJi(month){
+    return month % 12; // 1월->축(1) ... 12월->자(0)
+  }
+  function calcDayJi(year, month, day){
+    // 1900-01-31 = 갑진일(60갑자 index 40) 기준 경과일수로 계산하는 간소화 로직
+    const target = Date.UTC(year, month-1, day);
+    const ref = Date.UTC(1900, 0, 31);
+    const diffDays = Math.round((target - ref) / 86400000);
+    const ganzhiIndex = (((40 + diffDays) % 60) + 60) % 60;
+    return ganzhiIndex % 12;
+  }
+
+  function calculateFortune(){
+    const dateVal = document.getElementById('birthDate').value;
+    const errorEl = document.getElementById('errorMsg');
+    if(!dateVal){
+      errorEl.style.display = 'block';
+      return;
+    }
+    errorEl.style.display = 'none';
+
+    const [y,m,d] = dateVal.split('-').map(Number);
+    const yearJi = calcYearJi(y);
+    const monthJi = calcMonthJi(m);
+    const dayJi = calcDayJi(y,m,d);
+
+    const timeUnknown = document.getElementById('timeUnknown').checked;
+    let hourJi = null;
+    if(!timeUnknown){
+      const h = Number(document.getElementById('birthHour').value);
+      hourJi = hourToJiIndex(h);
+    }
+
+    // 최빈값 계산 (동률 시 일지 > 시지 > 월지 > 년지 우선)
+    const pillars = timeUnknown ? [yearJi, monthJi, dayJi] : [yearJi, monthJi, dayJi, hourJi];
+    const priority = timeUnknown ? [dayJi, monthJi, yearJi] : [dayJi, hourJi, monthJi, yearJi];
+
+    const counts = {};
+    pillars.forEach(ji => counts[ji] = (counts[ji]||0) + 1);
+    let maxCount = Math.max(...Object.values(counts));
+    let candidates = Object.keys(counts).filter(k => counts[k] === maxCount).map(Number);
+
+    let repJi;
+    if(candidates.length === 1){
+      repJi = candidates[0];
+    } else {
+      repJi = priority.find(p => candidates.includes(p));
+    }
+
+    renderResult(y,m,d, timeUnknown, yearJi, monthJi, dayJi, hourJi, repJi);
+    showScreen('screen-result');
+  }
+
+  function renderResult(y,m,d, timeUnknown, yearJi, monthJi, dayJi, hourJi, repJi){
+    const type = TYPES[repJi];
+    document.getElementById('resultDate').textContent = `${y}.${String(m).padStart(2,'0')}.${String(d).padStart(2,'0')} 생 사주풀이 결과`;
+    document.getElementById('resultEmoji').textContent = type.emoji;
+    document.getElementById('resultName').textContent = type.name;
+    document.getElementById('resultSub').textContent = `나의 대표 기운 · ${JI_NAMES[repJi]}`;
+    document.getElementById('resultDesc').textContent = type.desc;
+    document.getElementById('resultFortune').textContent = getFortuneText(repJi);
+
+    const pillarsRow = document.getElementById('pillarsRow');
+    const pillarData = [
+      {label:'년주', ji:yearJi},
+      {label:'월주', ji:monthJi},
+      {label:'일주', ji:dayJi},
+    ];
+    if(!timeUnknown) pillarData.push({label:'시주', ji:hourJi});
+    else pillarData.push({label:'시주', ji:null});
+
+    pillarsRow.innerHTML = pillarData.map(p =>
+      `<span class="pillar-chip">${p.label} · ${p.ji===null ? '모름' : JI_NAMES[p.ji]}</span>`
+    ).join('');
+  }
+
+  // ---------- 초기화 ----------
+  initHourSelect();
+</script>
+</body>
+</html>
