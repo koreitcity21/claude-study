@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 일잘러 유형 테스트</title>
+<style>
+  :root{
+    --purple:#7c5cff;
+    --pink:#ff6bb3;
+    --orange:#ffb648;
+    --ink:#2b2340;
+    --sub:#6e6483;
+    --card:#ffffff;
+    --shadow: 0 20px 50px rgba(90, 60, 160, 0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+    font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic",sans-serif;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background: linear-gradient(120deg, var(--purple), var(--pink) 55%, var(--orange));
+    background-size:200% 200%;
+    animation: gradientMove 12s ease infinite;
+    color:var(--ink);
+  }
+  @keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .card{
+    width:100%;
+    max-width:460px;
+    background:var(--card);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:36px 30px;
+    position:relative;
+    overflow:hidden;
+    animation: popIn .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn{
+    from{opacity:0; transform:translateY(18px) scale(.97);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+  /* ---- Start Screen ---- */
+  .start-emoji{
+    font-size:64px;
+    text-align:center;
+    margin-bottom:10px;
+    animation: floaty 3s ease-in-out infinite;
+  }
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  h1.title{
+    font-size:26px;
+    text-align:center;
+    margin:0 0 12px;
+    line-height:1.35;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    font-weight:800;
+  }
+  p.desc{
+    text-align:center;
+    color:var(--sub);
+    font-size:15px;
+    line-height:1.6;
+    margin:0 0 28px;
+  }
+  .meta-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    background:#f4f1ff;
+    color:var(--purple);
+    font-size:12.5px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+  }
+  .btn-primary{
+    width:100%;
+    padding:16px;
+    border-radius:16px;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.3px;
+    box-shadow:0 10px 24px rgba(124,92,255,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:active{
+    transform:scale(.97);
+  }
+  .btn-primary:hover{
+    box-shadow:0 14px 30px rgba(124,92,255,.45);
+  }
+
+  /* ---- Quiz Screen ---- */
+  .progress-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .progress-track{
+    flex:1;
+    height:8px;
+    background:#f0edfa;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    transition:width .35s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .progress-fill::after{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    height:100%;
+    width:40%;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{transform:translateX(-120%);}
+    100%{transform:translateX(280%);}
+  }
+  .quiz-content{
+    animation: questionIn .4s ease;
+  }
+  @keyframes questionIn{
+    from{opacity:0; transform:translateX(22px);}
+    to{opacity:1; transform:translateX(0);}
+  }
+  .progress-label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--purple);
+    white-space:nowrap;
+  }
+  .question-text{
+    font-size:19px;
+    font-weight:800;
+    line-height:1.5;
+    margin:6px 0 22px;
+    min-height:56px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .option-btn{
+    text-align:left;
+    padding:15px 16px;
+    border-radius:14px;
+    background:#faf9ff;
+    border:2px solid transparent;
+    font-size:14.5px;
+    color:var(--ink);
+    line-height:1.5;
+    transition:all .15s ease;
+  }
+  .option-btn:hover{
+    border-color:var(--purple);
+    background:#f3efff;
+    transform:translateX(2px);
+  }
+  .option-btn:disabled{
+    pointer-events:none;
+  }
+  .option-btn.selected{
+    border-color:var(--purple);
+    background:#efe9ff;
+    transform:scale(.98);
+    opacity:1;
+  }
+  .option-letter{
+    display:inline-block;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#e9e4ff;
+    color:var(--purple);
+    font-size:12px;
+    font-weight:800;
+    text-align:center;
+    line-height:22px;
+    margin-right:10px;
+  }
+
+  /* ---- Result Screen ---- */
+  .result-emoji{
+    font-size:78px;
+    text-align:center;
+    margin-bottom:8px;
+    animation: popIn .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .result-tag{
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    color:var(--pink);
+    letter-spacing:.5px;
+    margin-bottom:4px;
+  }
+  h2.result-title{
+    text-align:center;
+    font-size:25px;
+    font-weight:800;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  p.result-desc{
+    font-size:14.5px;
+    line-height:1.75;
+    color:var(--sub);
+    background:#faf9ff;
+    padding:16px 16px;
+    border-radius:16px;
+    margin:0 0 18px;
+  }
+  .keyword-row{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .keyword-chip{
+    background:linear-gradient(90deg,rgba(124,92,255,.12),rgba(255,107,179,.12));
+    color:var(--purple);
+    font-size:12.5px;
+    font-weight:700;
+    padding:6px 13px;
+    border-radius:999px;
+    animation: chipIn .4s ease backwards;
+  }
+  .keyword-chip:nth-child(1){animation-delay:.05s;}
+  .keyword-chip:nth-child(2){animation-delay:.15s;}
+  .keyword-chip:nth-child(3){animation-delay:.25s;}
+  @keyframes chipIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .score-box{
+    margin-bottom:24px;
+  }
+  .score-title{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--sub);
+    margin-bottom:10px;
+  }
+  .score-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+    font-size:12.5px;
+    animation: chipIn .4s ease backwards;
+  }
+  .score-row:nth-child(1){animation-delay:.1s;}
+  .score-row:nth-child(2){animation-delay:.2s;}
+  .score-row:nth-child(3){animation-delay:.3s;}
+  .score-row:nth-child(4){animation-delay:.4s;}
+  .score-name{
+    width:66px;
+    flex-shrink:0;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .score-bar-track{
+    flex:1;
+    height:8px;
+    background:#f0edfa;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .score-bar-fill{
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    width:0%;
+    transition:width .6s ease;
+  }
+  .score-pct{
+    width:34px;
+    text-align:right;
+    color:var(--sub);
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .btn-row{
+    display:flex;
+    gap:10px;
+  }
+  .btn-secondary{
+    flex:1;
+    padding:14px;
+    border-radius:14px;
+    background:#f4f1ff;
+    color:var(--purple);
+    font-weight:700;
+    font-size:14px;
+    transition:background .15s ease;
+  }
+  .btn-secondary:hover{
+    background:#e9e4ff;
+  }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:30px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:#fff;
+    padding:11px 20px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  .confetti{
+    position:absolute;
+    top:-12px;
+    width:8px;
+    height:14px;
+    border-radius:2px;
+    opacity:.9;
+    animation: confettiFall linear forwards;
+    pointer-events:none;
+  }
+  @keyframes confettiFall{
+    to{ transform:translateY(460px) rotate(420deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- 시작 화면 -->
+  <section class="screen active" id="screen-start">
+    <div class="start-emoji">💼✨</div>
+    <h1 class="title">나의 일잘러 유형 테스트</h1>
+    <p class="desc">
+      10가지 질문으로 알아보는 나의 업무 스타일!<br>
+      나는 전략가, 실행가, 협업가, 분석가 중 어떤 타입일까요?
+    </p>
+    <div class="meta-row">
+      <span class="chip">⏱ 2분 소요</span>
+      <span class="chip">❓ 질문 10개</span>
+      <span class="chip">🎯 유형 4가지</span>
+    </div>
+    <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+  </section>
+
+  <!-- 퀴즈 화면 -->
+  <section class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-label" id="progress-label">1 / 10</div>
+    </div>
+    <div class="quiz-content" id="quiz-content">
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-wrap"></div>
+    </div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="screen" id="screen-result">
+    <div class="result-emoji" id="result-emoji"></div>
+    <div class="result-tag">나의 일잘러 유형은</div>
+    <h2 class="result-title" id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="keyword-row" id="result-keywords"></div>
+
+    <div class="score-box">
+      <div class="score-title">유형별 점수 분포</div>
+      <div id="score-list"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="btn-share">🔗 결과 공유</button>
+      <button class="btn-secondary" id="btn-restart">🔄 다시하기</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- 데이터 정의 ----
+  const TYPES = {
+    strategist: {
+      name: "전략가",
+      emoji: "🦉",
+      tagline: "큰 그림을 그리는 사람",
+      desc: "전체 로드맵과 우선순위를 먼저 그리는 당신은 타고난 전략가입니다. 목표를 명확히 세우고 그 안에서 최적의 경로를 설계하는 데 강점이 있어요. 팀이 방향을 잃었을 때 나침반이 되어주는 존재입니다.",
+      keywords: ["#큰그림", "#목표지향", "#의사결정"]
+    },
+    executor: {
+      name: "실행가",
+      emoji: "🐆",
+      tagline: "일단 움직이고 보는 사람",
+      desc: "고민보다 행동이 빠른 당신은 실행가 타입입니다. 완벽한 계획을 기다리기보다 일단 부딪혀보며 답을 찾아가고, 마감 앞에서 놀라운 몰입력을 발휘해요. 속도와 추진력으로 팀에 에너지를 불어넣습니다.",
+      keywords: ["#추진력", "#스피드", "#결과중심"]
+    },
+    collaborator: {
+      name: "협업가",
+      emoji: "🐝",
+      tagline: "함께할 때 빛나는 사람",
+      desc: "사람과 사람을 연결하는 당신은 협업가입니다. 다른 사람의 의견을 이끌어내고 갈등을 조율하는 데 능숙하며, 팀워크가 필요한 순간 가장 먼저 나서요. '같이 일하고 싶은 동료'로 손꼽히는 타입입니다.",
+      keywords: ["#팀워크", "#커뮤니케이션", "#조율력"]
+    },
+    analyst: {
+      name: "분석가",
+      emoji: "🦊",
+      tagline: "꼼꼼하게 파고드는 사람",
+      desc: "데이터와 근거로 말하는 당신은 분석가입니다. 눈에 띄지 않는 디테일까지 놓치지 않고, 숫자와 사실을 바탕으로 신뢰할 수 있는 결론을 만들어내요. 팀의 실수를 줄여주는 든든한 안전장치입니다.",
+      keywords: ["#디테일", "#논리", "#꼼꼼함"]
+    }
+  };
+
+  const QUESTIONS = [
+    {
+      q: "Q1. 새로운 프로젝트가 시작됐다. 가장 먼저 하는 일은?",
+      options: [
+        { text: "전체 로드맵과 목표부터 그린다", type: "strategist" },
+        { text: "일단 작은 것부터 빠르게 시작해본다", type: "executor" },
+        { text: "팀원들과 모여 아이디어를 나눈다", type: "collaborator" },
+        { text: "관련 자료와 데이터를 먼저 수집한다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q2. 예상치 못한 문제가 터졌을 때 나의 반응은?",
+      options: [
+        { text: "원인을 구조적으로 파악해 해결책을 설계한다", type: "strategist" },
+        { text: "생각은 나중에, 일단 바로 움직인다", type: "executor" },
+        { text: "관련된 사람들과 빠르게 상황부터 공유한다", type: "collaborator" },
+        { text: "데이터를 다시 뜯어보며 원인을 찾는다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q3. 회의 시간, 나는 주로 어떤 역할을 맡나요?",
+      options: [
+        { text: "큰 방향과 우선순위를 제시한다", type: "strategist" },
+        { text: "\"그래서 언제 실행하나요?\"를 묻는다", type: "executor" },
+        { text: "여러 의견을 이끌어내고 조율한다", type: "collaborator" },
+        { text: "근거와 수치를 짚어가며 검토한다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q4. 마감 하루 전, 나의 모습은?",
+      options: [
+        { text: "이미 계획대로 착착 마무리하고 있다", type: "strategist" },
+        { text: "마감 직전 몰아쳐서 끝낸다", type: "executor" },
+        { text: "팀원들과 서로 도와가며 마무리한다", type: "collaborator" },
+        { text: "마지막까지 꼼꼼히 검토하고 다듬는다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q5. 동료들이 나를 이렇게 평가한다면 가장 뿌듯할 것 같은 말은?",
+      options: [
+        { text: "\"큰 그림을 정말 잘 그리는 사람\"", type: "strategist" },
+        { text: "\"행동력 하나는 최고인 사람\"", type: "executor" },
+        { text: "\"같이 일하기 정말 편한 사람\"", type: "collaborator" },
+        { text: "\"꼼꼼하고 믿을 수 있는 사람\"", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q6. 업무 우선순위를 정할 때 나의 기준은?",
+      options: [
+        { text: "장기적 목표에 얼마나 기여하는지를 본다", type: "strategist" },
+        { text: "지금 당장 처리 가능한 것부터 처리한다", type: "executor" },
+        { text: "팀에 미치는 영향을 가장 먼저 고려한다", type: "collaborator" },
+        { text: "데이터로 우선순위를 수치화해서 정한다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q7. 새로운 도구나 업무 방식을 도입할 때 나는?",
+      options: [
+        { text: "전체 워크플로우에 어떻게 맞을지 먼저 설계한다", type: "strategist" },
+        { text: "일단 써보면서 몸으로 익힌다", type: "executor" },
+        { text: "팀원들 의견을 모아 함께 결정한다", type: "collaborator" },
+        { text: "장단점을 비교 분석한 자료를 만든다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q8. 상사가 다소 애매한 지시를 내렸을 때 나는?",
+      options: [
+        { text: "숨은 의도와 목표부터 파악하려 한다", type: "strategist" },
+        { text: "일단 해보고 피드백 받으며 수정한다", type: "executor" },
+        { text: "동료들과 상의해서 방향을 맞춘다", type: "collaborator" },
+        { text: "구체적으로 재질문해서 명확히 한다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q9. 나의 책상이나 컴퓨터 화면은 대체로 이런 모습이다.",
+      options: [
+        { text: "큰 로드맵과 계획표가 붙어있다", type: "strategist" },
+        { text: "진행 중인 일들로 늘 어수선하다", type: "executor" },
+        { text: "팀 채팅과 공유 문서가 항상 열려있다", type: "collaborator" },
+        { text: "표와 그래프, 정리된 자료로 가득하다", type: "analyst" }
+      ]
+    },
+    {
+      q: "Q10. 나에게 '일을 잘한다'는 것은 어떤 의미인가요?",
+      options: [
+        { text: "방향을 설계하고 성과를 만들어내는 것", type: "strategist" },
+        { text: "빠르게 실행해서 결과를 내는 것", type: "executor" },
+        { text: "사람들과 함께 만들어가는 것", type: "collaborator" },
+        { text: "정확하고 신뢰할 수 있게 해내는 것", type: "analyst" }
+      ]
+    }
+  ];
+
+  // ---- 상태 ----
+  let currentQ = 0;
+  const answers = [];
+
+  // ---- DOM ----
+  const screenStart = document.getElementById("screen-start");
+  const screenQuiz = document.getElementById("screen-quiz");
+  const screenResult = document.getElementById("screen-result");
+
+  const progressFill = document.getElementById("progress-fill");
+  const progressLabel = document.getElementById("progress-label");
+  const questionText = document.getElementById("question-text");
+  const optionsWrap = document.getElementById("options-wrap");
+  const quizContent = document.getElementById("quiz-content");
+
+  document.getElementById("btn-start").addEventListener("click", startQuiz);
+  document.getElementById("btn-restart").addEventListener("click", restart);
+  document.getElementById("btn-share").addEventListener("click", shareResult);
+
+  function showScreen(el){
+    [screenStart, screenQuiz, screenResult].forEach(s => s.classList.remove("active"));
+    el.classList.add("active");
+  }
+
+  function startQuiz(){
+    currentQ = 0;
+    answers.length = 0;
+    showScreen(screenQuiz);
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const total = QUESTIONS.length;
+    const item = QUESTIONS[currentQ];
+    const pct = ((currentQ) / total) * 100;
+
+    progressFill.style.width = pct + "%";
+    progressLabel.textContent = `${currentQ + 1} / ${total}`;
+    questionText.textContent = item.q;
+
+    optionsWrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span>${opt.text}`;
+      btn.addEventListener("click", () => selectOption(opt.type, btn));
+      optionsWrap.appendChild(btn);
+    });
+
+    // 질문 전환 애니메이션 재생
+    quizContent.classList.remove("quiz-content");
+    void quizContent.offsetWidth;
+    quizContent.classList.add("quiz-content");
+  }
+
+  function selectOption(type, btn){
+    document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+    btn.classList.add("selected");
+    answers.push(type);
+
+    setTimeout(() => {
+      if(currentQ < QUESTIONS.length - 1){
+        currentQ++;
+        renderQuestion();
+      } else {
+        progressFill.style.width = "100%";
+        progressLabel.textContent = `${QUESTIONS.length} / ${QUESTIONS.length}`;
+        setTimeout(showResult, 250);
+      }
+    }, 350);
+  }
+
+  function showResult(){
+    // 점수 집계
+    const scores = { strategist: 0, executor: 0, collaborator: 0, analyst: 0 };
+    answers.forEach(t => scores[t]++);
+
+    // 최고 점수 유형 찾기 (동점 시 먼저 나온 순서 우선)
+    const order = ["strategist", "executor", "collaborator", "analyst"];
+    let bestType = order[0];
+    let bestScore = -1;
+    order.forEach(key => {
+      if(scores[key] > bestScore){
+        bestScore = scores[key];
+        bestType = key;
+      }
+    });
+
+    const result = TYPES[bestType];
+    document.getElementById("result-emoji").textContent = result.emoji;
+    document.getElementById("result-title").textContent = `${result.name} 유형 · ${result.tagline}`;
+    document.getElementById("result-desc").textContent = result.desc;
+
+    const kwWrap = document.getElementById("result-keywords");
+    kwWrap.innerHTML = "";
+    result.keywords.forEach(k => {
+      const span = document.createElement("span");
+      span.className = "keyword-chip";
+      span.textContent = k;
+      kwWrap.appendChild(span);
+    });
+
+    // 점수 분포 렌더
+    const scoreList = document.getElementById("score-list");
+    scoreList.innerHTML = "";
+    const totalAnswers = QUESTIONS.length;
+    order.forEach(key => {
+      const t = TYPES[key];
+      const pct = Math.round((scores[key] / totalAnswers) * 100);
+      const row = document.createElement("div");
+      row.className = "score-row";
+      row.innerHTML = `
+        <div class="score-name">${t.emoji} ${t.name}</div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:0%" data-pct="${pct}"></div></div>
+        <div class="score-pct">${pct}%</div>
+      `;
+      scoreList.appendChild(row);
+    });
+
+    showScreen(screenResult);
+    spawnConfetti();
+
+    // 애니메이션 트리거
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".score-bar-fill").forEach(bar => {
+        bar.style.width = bar.dataset.pct + "%";
+      });
+    });
+
+    window.__lastResult = result;
+  }
+
+  function spawnConfetti(){
+    const colors = ["#7c5cff", "#ff6bb3", "#ffb648", "#4ade80", "#38bdf8"];
+    const card = document.querySelector(".card");
+    for(let i = 0; i < 26; i++){
+      const el = document.createElement("div");
+      el.className = "confetti";
+      el.style.left = Math.random() * 100 + "%";
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+      el.style.animationDelay = (Math.random() * 0.3) + "s";
+      card.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+  }
+
+  function restart(){
+    showScreen(screenStart);
+  }
+
+  function shareResult(){
+    const r = window.__lastResult;
+    if(!r) return;
+    const text = `나의 일잘러 유형은 [${r.name} ${r.emoji}] - ${r.tagline}!\n${r.desc}`;
+
+    const showToast = () => {
+      const toast = document.getElementById("toast");
+      toast.textContent = "결과가 클립보드에 복사되었어요! 📋";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    };
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+    } else {
+      fallbackCopy(text, showToast);
+    }
+  }
+
+  function fallbackCopy(text, cb){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+</script>
+
+</body>
+</html>
